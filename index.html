@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSON 데이터를 검사하고 정렬하며 필드 경로를 탐색하는 개발자 도구">
+  <title>JSON Lens — JSON 데이터 분석기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> DEVELOPER UTILITY / 01</div>
+      <h1>JSON<span> Lens</span><sup>v1.0</sup></h1>
+      <p>복잡한 API 응답을 읽기 쉽게. JSON의 유효성, 구조, 필드 경로를 한곳에서 확인하세요.</p>
+      <div class="privacy">LOCAL ONLY · 입력 데이터는 브라우저 안에서만 처리됩니다.</div>
+    </header>
+    <section class="metrics" aria-label="분석 결과">
+      <div><span>유효성</span><strong id="validity">—</strong></div>
+      <div><span>최하위 필드</span><strong id="fields">—</strong></div>
+      <div><span>최대 깊이</span><strong id="depth">—</strong></div>
+      <div><span>입력 크기</span><strong id="bytes">—</strong></div>
+    </section>
+    <section class="workspace">
+      <article class="panel">
+        <div class="panel-title"><div><small>01 / INPUT</small><h2>JSON 입력</h2></div><button id="sample" class="subtle">예제 불러오기</button></div>
+        <label class="sr-only" for="source">JSON 원본 입력</label>
+        <textarea id="source" spellcheck="false" placeholder='{"message": "Hello, JSON!"}'></textarea>
+        <div class="actions"><button id="analyze" class="primary">분석하기 <span aria-hidden="true">→</span></button><button id="clear">초기화</button></div>
+        <p id="status" class="status" role="status" aria-live="polite">JSON을 입력한 뒤 분석하기를 눌러 주세요. (Ctrl / ⌘ + Enter)</p>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><div><small>02 / OUTPUT</small><h2>정렬 결과</h2></div><button id="copy" class="subtle" disabled>복사</button></div>
+        <label class="sr-only" for="output">정렬된 JSON</label>
+        <textarea id="output" readonly spellcheck="false" placeholder="분석 결과가 여기에 나타납니다."></textarea>
+        <div class="actions"><button id="pretty" disabled>들여쓰기</button><button id="compact" disabled>압축</button><button id="download" disabled>JSON 저장</button></div>
+        <p class="hint">정렬은 2칸 들여쓰기를 사용합니다.</p>
+      </article>
+    </section>
+    <section class="panel explorer">
+      <div class="panel-title explorer-head"><div><small>03 / EXPLORE</small><h2>필드 탐색기</h2></div><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="경로, 값, 타입 검색" aria-label="필드 검색" disabled></label></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">JSON 경로</th><th scope="col">타입</th><th scope="col">값</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="empty">분석할 데이터가 없습니다.</td></tr></tbody></table></div>
+      <p id="count" class="hint" aria-live="polite">최하위 필드와 빈 객체·배열을 표시합니다.</p>
+    </section>
+    <footer>JSON Lens <span>·</span> HTML / CSS / JavaScript <span>·</span> No server required</footer>
+  </main>
+</body>
+</html>
