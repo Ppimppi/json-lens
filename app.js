@@ -105,7 +105,7 @@ function renderRows() {
     : '최하위 필드와 빈 객체·배열을 표시합니다.';
 }
 
-function analyze() {
+function analyze(save = false) {
   resetResult();
   if (updateSize() > MAX_BYTES) {
     status('1 MB 이하의 JSON만 분석할 수 있습니다.', 'error'); return;
@@ -138,17 +138,18 @@ function analyze() {
     actions.forEach(id => { $(id).disabled = false; });
     renderRows();
     status('분석 완료. 아래 탐색기에서 필드 경로와 값을 검색할 수 있습니다.', 'success');
+    if (save === true) window.Toolkit?.record({source:source.value,output:output.value,meta:{fields:leaves.length,depth:result.maxDepth}});
   } catch (error) {
     resetResult();
     status(`JSON 문법은 유효하지만 처리할 수 없습니다: ${error.message}`, 'error');
   }
 }
 
-$('analyze').addEventListener('click', analyze);
+$('analyze').addEventListener('click', () => analyze(true));
 $('sample').addEventListener('click', () => { source.value = JSON.stringify(SAMPLE); analyze(); });
 $('clear').addEventListener('click', () => { source.value = ''; resetResult(); updateSize(); status('JSON을 입력한 뒤 분석하기를 눌러 주세요.'); source.focus(); });
 source.addEventListener('input', () => { resetResult(); updateSize(); status('입력이 변경되었습니다. 다시 분석해 주세요.'); });
-source.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); analyze(); } });
+source.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); analyze(true); } });
 search.addEventListener('input', renderRows);
 $('pretty').addEventListener('click', () => { if (ready) output.value = JSON.stringify(parsed, null, 2); });
 $('compact').addEventListener('click', () => { if (ready) output.value = JSON.stringify(parsed); });
@@ -164,3 +165,6 @@ $('download').addEventListener('click', () => {
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 updateSize();
+
+
+window.toolAdapter={restore(r){source.value=r.source;analyze(false);},labels:["Source JSON","Formatted JSON"]};
